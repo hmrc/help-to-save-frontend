@@ -53,7 +53,9 @@
 
 <span
         id="submission-progress"
-        role="status">
+        role="status"
+        aria-live="assertive"
+        aria-atomic="true">
 </span>
 
   @viewHelpers.form(routes.RegisterController.createAccount, Symbol("data-prevent-multiple-submit") -> "true", Symbol("id") -> "submission-form") {
