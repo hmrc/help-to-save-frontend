@@ -64,54 +64,24 @@ viewHelpers: ViewHelpers
     <p class="govuk-body">@messages("hts.register.create_account.confirmation-info.p1") @email. @messages("hts.register.create_account.confirmation-info.p2")</p>
     <h2 class="govuk-heading-m">@messages("hts.register.create_account.what-you-need-to-do.title")</h2>
     <p class="govuk-body">@messages("hts.register.create_account.what-you-need-to-do.p1")</p>
-    <p class="govuk-body">@messages("hts.register.create_account.what-you-need-to-do.p2")</p>
-    <p class="govuk-body">@messages("hts.register.create_account.what-you-need-to-do.p3")</p>
+    <p class="govuk-body">@messages("hts.register.create_account.what-you-need-to-do.p2") @messages("hts.register.create_account.what-you-need-to-do.p3")</p>
 
-    @viewHelpers.form(routes.RegisterController.accessOrPayIn) {
-        @viewHelpers.govukRadios(Radios(
-          fieldset = Some(Fieldset(
-            legend = Some(Legend(
-              content = Text(messages("hts.register.create_account.payInNow.title")),
-              classes = "govuk-fieldset__legend--m",
-              isPageHeading = false
-            ))
-          )),
-          hint = Some(Hint(
-            content = HtmlContent(messages("hts.register.create_account.payInNow.hint", DateUtils.toLocalisedString(lastPayDateThisMonth)))
-          )),
-          idPrefix = Some(key),
-          name = key,
-          errorMessage = if(form(key).hasErrors) {
-            Some(ErrorMessage(
-              content = Text(messages("hts.payInNow.error")),
-              visuallyHiddenText = Some(messages("hts.global.error.prefix"))
-            ))
-          } else None,
-          items = Seq(
-            RadioItem(
-              content = Text(messages("generic.yes")),
-              value = Some("true"),
-              checked = form.data.values.toList.contains("true")
-            ),
-            RadioItem(
-              content = Text(messages("generic.no")),
-              value = Some("false"),
-              checked = form.data.values.toList.contains("false")
-            )
-          )
-        ))
+@viewHelpers.govukInsetText(InsetText(
+content = HtmlContent(messages("hts.register.create_account.payInNow.hint", DateUtils.toLocalisedString(lastPayDateThisMonth)))
+))
 
-        @viewHelpers.govukButton(Button(
-          attributes = Map(
-            "data-prevent-double-click"->"true",
-            "id" -> "accessAccountOrPayIn",
-            "data-ga-event-category" -> "buttons",
-            "data-ga-event-action" -> "Continue",
-            "data-ga-event-label" -> "Account created page"
-          ),
-          content = Text(messages("hts.register.create_account.payInNow.continue"))
-        ))
-    }
+<p class="govuk-body">
+    @messages("hts.register.create_account.payInNow.prefix")
+    <a href="@routes.AccessAccountController.payIn.url"
+       class="govuk-link"
+       id="payIn"
+       data-ga-event-category="links"
+       data-ga-event-action="Continue"
+       data-ga-event-label="Account created page">
+        @messages("hts.register.create_account.payInNow.link")
+    </a>
+</p>
+
 
     @if(appConfig.pushToApp){
       <h2 class="govuk-heading-m">@messages("hts.register.create_account.hmrc-app.title")</h2>

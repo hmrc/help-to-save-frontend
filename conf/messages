@@ -426,7 +426,8 @@ hts.register.create_account.what-you-need-to-do.title=What you need to do next
 hts.register.create_account.what-you-need-to-do.p1=Your Help to Save account has been created. You can keep it open for up to 4 years from today.
 hts.register.create_account.what-you-need-to-do.p2=You can start saving and earning bonuses straight away.
 hts.register.create_account.what-you-need-to-do.p3=You can save up to £50 each calendar month.
-hts.register.create_account.payInNow.title=Do you want to pay in your first deposit now?
+hts.register.create_account.payInNow.prefix=Do you want to
+hts.register.create_account.payInNow.link=pay in your first deposit now?
 hts.register.create_account.payInNow.hint=You have until <strong>{0}</strong> to pay money this month to start earning a bonus.
 hts.register.create_account.payInNow.continue=Continue
 

@@ -428,7 +428,8 @@ hts.register.create_account.what-you-need-to-do.title=Yr hyn y mae angen i chi e
 hts.register.create_account.what-you-need-to-do.p1=Mae’ch cyfrif Cymorth i Gynilo wedi’i greu. Gallwch ei gadw ar agor am hyd at 4 blynedd o ddyddiad heddiw.
 hts.register.create_account.what-you-need-to-do.p2=Gallwch ddechrau cynilo ac ennill bonysau’n syth.
 hts.register.create_account.what-you-need-to-do.p3=Gallwch gynilo hyd at £50 bob mis calendr. Mae gennych tan
-hts.register.create_account.payInNow.title=A ydych am dalu’ch taliad cyntaf i mewn nawr?
+hts.register.create_account.payInNow.prefix=A ydych am
+hts.register.create_account.payInNow.link=dalu’ch taliad cyntaf i mewn nawr?
 hts.register.create_account.payInNow.hint=Mae gennych tan <strong>{0}</strong> i dalu arian i mewn y mis hwn er mwyn dechrau ennill bonws.
 hts.register.create_account.payInNow.continue=Yn eich blaen
 
