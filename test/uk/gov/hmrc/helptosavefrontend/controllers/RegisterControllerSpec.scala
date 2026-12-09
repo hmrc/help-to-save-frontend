@@ -18,6 +18,7 @@ package uk.gov.hmrc.helptosavefrontend.controllers
 
 import cats.data.EitherT
 import cats.instances.future.*
+import org.jsoup.Jsoup
 import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.when
 import play.api.Configuration
@@ -654,55 +655,23 @@ class RegisterControllerSpec
 
     }
 
-    "handling accessOrPayIn" must {
-      def fRequest(payIn: String) = fakeRequest.withMethod("POST").withFormUrlEncodedBody("payInNow" -> payIn)
-      def postAccessOrPayIn(payIn: String) = csrfAddToken(controller.accessOrPayIn())(fRequest(payIn))
+    "show the pay in link on the account created page" in {
+      val accountNumber = UUID.randomUUID().toString
 
-      "show errors on the page" in {
-        val accountNumber = UUID.randomUUID().toString
+      mockAuthWithNINORetrievalWithSuccess(AuthWithCL200)(mockedNINORetrievalWithPTEnrolment)
+      mockEnrolmentCheck()(Right(EnrolmentStatus.Enrolled(true)))
+      mockSessionStoreGet(
+        Right(Some(HTSSession(None, Some("email@gmail.com"), None, accountNumber = Some(accountNumber))))
+      )
 
-        mockAuthWithNINORetrievalWithSuccess(AuthWithCL200)(mockedNINORetrievalWithPTEnrolment)
-        mockEnrolmentCheck()(Right(EnrolmentStatus.Enrolled(true)))
-        mockSessionStoreGet(
-          Right(Some(HTSSession(None, Some("email@gmail.com"), None, accountNumber = Some(accountNumber))))
-        )
+      val result = csrfAddToken(controller.getAccountCreatedPage())(fakeRequest)
+      status(result) shouldBe OK
 
-        val result = postAccessOrPayIn("")
-        status(result) shouldBe OK
-        contentAsString(result) should include("There is a problem")
-        contentAsString(result) should include("Select whether you want to pay in your first deposit now")
-      }
+      val html = Jsoup.parse(contentAsString(result))
+      val link = html.select("#payIn")
 
-      "redirect to PayIn" in {
-        val accountNumber = UUID.randomUUID().toString
-
-        mockAuthWithNINORetrievalWithSuccess(AuthWithCL200)(mockedNINORetrievalWithPTEnrolment)
-        mockEnrolmentCheck()(Right(EnrolmentStatus.Enrolled(true)))
-        mockSessionStoreGet(
-          Right(Some(HTSSession(None, Some("email@gmail.com"), None, accountNumber = Some(accountNumber))))
-        )
-
-        val result = postAccessOrPayIn("true")
-        status(result) shouldBe 303
-        redirectLocation(result) shouldBe (Some(routes.AccessAccountController.payIn.url))
-
-      }
-
-      "redirect to AccessAccount" in {
-        val accountNumber = UUID.randomUUID().toString
-
-        mockAuthWithNINORetrievalWithSuccess(AuthWithCL200)(mockedNINORetrievalWithPTEnrolment)
-        mockEnrolmentCheck()(Right(EnrolmentStatus.Enrolled(true)))
-        mockSessionStoreGet(
-          Right(Some(HTSSession(None, Some("email@gmail.com"), None, accountNumber = Some(accountNumber))))
-        )
-
-        val result = postAccessOrPayIn("false")
-        status(result) shouldBe 303
-        redirectLocation(result) shouldBe (Some(routes.AccessAccountController.accessAccount.url))
-
-      }
-
+      link.attr("href") shouldBe routes.AccessAccountController.payIn.url
+      link.text() shouldBe "pay in your first deposit now?"
     }
 
     "handling getCreateAccountErrorPage" must {
